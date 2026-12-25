@@ -9,11 +9,12 @@ A refresh keeps saved meal plans, pantry items and grocery choices.
 import argparse
 import csv
 import json
+import os
 import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-DB_PATH = ROOT / "planner.db"
+DB_PATH = Path(os.getenv("PLANNER_DB") or ROOT / "planner.db")  # Docker keeps it in a volume
 CATALOG = ["recipe_ingredients", "recipe_meal_types", "recipes", "ingredient_tags", "ingredients"]
 
 

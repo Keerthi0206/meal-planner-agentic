@@ -1,0 +1,20 @@
+name: meal-planner
+
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000" # only this computer can open the app
+    env_file:
+      - path: .env # your AI key. It is given to the running app and never saved in the image
+        required: false
+    environment:
+      OLLAMA_API_BASE: http://host.docker.internal:11434 # Ollama on this computer, if you use it
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - plans:/data
+    restart: unless-stopped
+
+volumes:
+  plans:

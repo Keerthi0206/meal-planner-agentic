@@ -36,6 +36,8 @@ def load():
     if key:
         os.environ["GOOGLE_API_KEY"] = key
         return model or "gemini-flash-latest", ""
+    if os.getenv("IN_DOCKER"):
+        return None, "It needs a line like GOOGLE_API_KEY=yourkey in the .env file next to compose.yaml. Then run: docker compose up -d"
     own = [p for p in found if "example" not in p.name]
     if not own:
         return None, f"There is no .env file in {ROOT}."

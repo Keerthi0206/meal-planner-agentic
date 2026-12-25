@@ -18,6 +18,27 @@ Each person creates an account with an email and a password, and has their own p
 - **Forgot a password?** Close the app and run `.venv/bin/python reset_password.py` in this folder (on Windows, `.venv\Scripts\python reset_password.py`).
 - **Who can reach it:** only people using this computer. Putting it online needs a server with HTTPS first.
 
+## Run it with Docker (optional)
+
+With [Docker Desktop](https://www.docker.com/products/docker-desktop/) open, run these in this folder. No Python is needed.
+
+| To | Run |
+|---|---|
+| Start, or update after a code change | `docker compose up -d --build`, then open http://localhost:8000 |
+| Use a new key from `.env` | `docker compose up -d` |
+| Stop | `docker compose down` |
+| See messages from the app | `docker compose logs -f` |
+| Set a forgotten password | `docker compose exec app python reset_password.py` |
+
+Plans are kept in a Docker volume, separate from the `planner.db` that `start.sh` uses. To bring that file into Docker, which **replaces any plans already there**:
+
+```
+docker compose down
+docker compose run --rm --build -v ./planner.db:/old.db:ro app cp /old.db /data/planner.db
+```
+
+`docker compose down -v` deletes the plans in Docker. Only one of `start.sh` and Docker can run at a time.
+
 ## Turn on the chat helper (optional)
 
 The app works without AI. With it, the **Ask the helper** button on every page opens a chat that does things for you:

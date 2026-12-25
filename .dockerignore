@@ -1,0 +1,17 @@
+# Private or not needed in the image
+.git
+.gitignore
+.venv
+.env*
+env.txt
+planner*.db
+**/__pycache__
+.DS_Store
+tests
+README.md
+start.sh
+start.bat
+run.py
+Dockerfile
+compose.yaml
+.dockerignore
