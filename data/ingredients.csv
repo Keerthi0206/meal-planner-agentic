@@ -1,0 +1,188 @@
+id,name,aisle,unit,units_per_pack,pack_label,pack_price,bls_calc,kcal_per_unit,protein_per_unit,tags,is_staple
+onion,Onion,Produce,medium,8,3 lb bag,3.49,,44,1.2,,0
+garlic,Garlic,Produce,clove,10,1 head,0.79,,4,0.2,,0
+ginger,Fresh ginger,Produce,tbsp grated,16,4 oz piece,1.25,,5,0.1,,0
+tomato,Tomato,Produce,medium,3.6,1 lb,,2.532*1,22,1.1,,0
+potato,Potato,Produce,medium,11.3,5 lb bag,,0.957*5,154,4,,0
+sweet_potato,Sweet potato,Produce,medium,4.5,2 lb,2.98,,172,3.2,,0
+carrot,Carrot,Produce,medium,7.5,1 lb bag,1.29,,25,0.6,,0
+bell_pepper,Bell pepper,Produce,medium,3,3-pack,3.99,,31,1.2,,0
+spinach,Fresh spinach,Produce,cup,9.4,10 oz bag,3.49,,7,0.9,,0
+romaine,Romaine lettuce,Produce,cup chopped,9.6,1 lb,,3.750*1,8,0.6,,0
+cucumber,Cucumber,Produce,each,1,1 cucumber,0.99,,30,1.3,,0
+broccoli,Broccoli florets,Produce,cup,3.8,12 oz bag,2.99,,31,2.5,,0
+cauliflower,Cauliflower,Produce,cup florets,5.5,1 head,3.99,,27,2,,0
+zucchini,Zucchini,Produce,medium,1,1 zucchini,1.10,,33,2.4,,0
+mushroom,Mushrooms,Produce,cup sliced,3.2,8 oz pack,2.79,,15,2.2,,0
+cabbage,Green cabbage,Produce,cup shredded,10,2 lb head,2.20,,22,1.1,,0
+green_beans,Green beans,Produce,cup,3.4,12 oz bag,2.99,,31,1.8,,0
+lemon,Lemon,Produce,each,4.1,1 lb (about 4),,2.138*1,17,0.6,,0
+lime,Lime,Produce,each,1,1 lime,0.50,,20,0.5,,0
+avocado,Avocado,Produce,each,1,1 avocado,1.25,,240,3,,0
+banana,Banana,Produce,each,5,2 lb bunch (about 5),,0.645*2,105,1.3,,0
+apple,Apple,Produce,each,7,3 lb bag,4.49,,95,0.5,,0
+strawberries,Strawberries,Produce,cup,2.2,12 oz pack,,3.526*1,48,1,,0
+cilantro,Cilantro,Produce,tbsp chopped,16,1 bunch,0.99,,0,0,,0
+parsley,Parsley,Produce,tbsp chopped,16,1 bunch,1.29,,1,0.1,,0
+basil,Fresh basil,Produce,tbsp chopped,12,0.75 oz pack,2.49,,1,0.1,,0
+green_onion,Green onion,Produce,stalk,6,1 bunch,1.09,,5,0.3,,0
+jalapeno,Jalapeno,Produce,each,1,1 pepper,0.25,,4,0.1,,0
+chicken_breast,Boneless chicken breast,Meat and seafood,lb,1,1 lb,,4.021*1,545,102,meat,0
+chicken_thigh,Boneless chicken thighs,Meat and seafood,lb,1,1 lb,4.49,,550,84,meat,0
+chicken_legs,Bone-in chicken legs,Meat and seafood,lb,2,2 lb pack,,1.698*2,710,54,meat,0
+ground_beef,Ground beef,Meat and seafood,lb,1,1 lb,,6.761*1,1150,78,meat;beef,0
+stew_beef,Stewing beef,Meat and seafood,lb,1,1 lb,,8.787*1,650,96,meat;beef,0
+pork_chop,Boneless pork chops,Meat and seafood,lb,1,1 lb,,4.630*1,690,95,meat;pork,0
+bacon,Bacon,Meat and seafood,slice,16,1 lb pack,,6.359*1,110,3.6,meat;pork,0
+salmon,Salmon fillet,Meat and seafood,lb,1,1 lb,10.99,,940,93,fish,0
+shrimp,Peeled shrimp,Meat and seafood,lb,1,1 lb bag,8.99,,385,91,shellfish,0
+tofu,Firm tofu,Produce,block,1,14 oz block,2.29,,330,36,soy,0
+eggs,Eggs,Dairy and eggs,each,12,1 dozen,,2.301*1,72,6.3,egg,0
+milk,Whole milk,Dairy and eggs,cup,16,1 gallon,,4.187*1,149,7.7,dairy,0
+butter,Butter,Dairy and eggs,tbsp,32,1 lb,4.49,,102,0.1,dairy,0
+cheddar,Cheddar cheese,Dairy and eggs,cup shredded,2,8 oz block,,5.783*0.5,455,26,dairy,0
+mozzarella,Mozzarella,Dairy and eggs,cup shredded,2,8 oz bag,2.99,,336,25,dairy,0
+parmesan,Grated Parmesan,Dairy and eggs,tbsp,45,8 oz tub,3.99,,21,1.4,dairy,0
+feta,Feta cheese,Dairy and eggs,cup crumbled,1.1,6 oz tub,3.79,,397,21,dairy,0
+greek_yogurt,Plain Greek yogurt,Dairy and eggs,cup,3.7,32 oz tub,5.49,,180,24,dairy,0
+paneer,Paneer,Dairy and eggs,oz,12,12 oz block,5.99,,90,5.5,dairy,0
+cream,Heavy cream,Dairy and eggs,cup,1,half pint,2.49,,810,7,dairy,0
+rice,White rice,Grains and bread,cup dry,12.3,5 lb bag,,1.115*5,675,13,,0
+brown_rice,Brown rice,Grains and bread,cup dry,4.9,2 lb bag,2.49,,685,14,,0
+pasta,Pasta,Grains and bread,oz,16,1 lb box,,1.398*1,105,3.7,gluten,0
+bread,White sandwich bread,Grains and bread,slice,20,20 oz loaf,,1.875*1.25,75,2.5,gluten,0
+tortilla,Flour tortilla (8 inch),Grains and bread,each,10,10-pack,2.99,,140,3.7,gluten,0
+corn_tortilla,Corn tortilla,Grains and bread,each,30,30-pack,2.79,,52,1.4,,0
+naan,Naan,Grains and bread,each,4,4-pack,3.49,,260,8.7,gluten;dairy,0
+flour,All-purpose flour,Baking,cup,18,5 lb bag,,0.525*5,455,13,gluten,0
+oats,Rolled oats,Grains and bread,cup dry,14.9,42 oz tub,4.49,,304,10.7,gluten,0
+quinoa,Quinoa,Grains and bread,cup dry,2.7,1 lb bag,3.99,,626,24,,0
+couscous,Couscous,Grains and bread,cup dry,1.6,10 oz box,2.49,,650,22,gluten,0
+rice_noodles,Rice noodles,Grains and bread,oz dry,14,14 oz pack,2.99,,103,1.7,,0
+lentils,Dried lentils,Canned and dry goods,cup dry,2.4,1 lb bag,,1.615*1,676,47,,0
+black_beans,Black beans,Canned and dry goods,can,1,15 oz can,0.99,,385,24,,0
+chickpeas,Chickpeas,Canned and dry goods,can,1,15 oz can,0.99,,400,20,,0
+kidney_beans,Kidney beans,Canned and dry goods,can,1,15 oz can,0.99,,380,24,,0
+canned_tomatoes,Diced tomatoes,Canned and dry goods,can,1,14.5 oz can,1.09,,80,4,,0
+tomato_paste,Tomato paste,Canned and dry goods,tbsp,10,6 oz can,0.99,,13,0.7,,0
+coconut_milk,Coconut milk,Canned and dry goods,can,1,13.5 oz can,1.99,,720,7,,0
+tuna_can,Canned tuna,Canned and dry goods,can,1,5 oz can,1.29,,100,22,fish,0
+veg_broth,Vegetable broth,Canned and dry goods,cup,4,32 oz carton,1.99,,10,0.4,,0
+salsa,Salsa,Canned and dry goods,cup,1.8,16 oz jar,2.79,,70,3.7,,0
+peanut_butter,Peanut butter,Canned and dry goods,tbsp,28,16 oz jar,2.49,,95,3.6,peanut,0
+corn_frozen,Frozen corn,Frozen,cup,2.5,12 oz bag,1.49,,130,4.5,,0
+peas_frozen,Frozen peas,Frozen,cup,2.5,12 oz bag,1.49,,105,7,,0
+honey,Honey,Baking,tbsp,16,12 oz bottle,3.99,,64,0,honey,1
+sugar,Sugar,Baking,tbsp,145,4 lb bag,,0.933*4,49,0,,1
+cornstarch,Cornstarch,Baking,tbsp,56,16 oz box,1.79,,30,0,,1
+baking_powder,Baking powder,Baking,tsp,49,8 oz can,1.99,,2,0,,1
+olive_oil,Olive oil,Oils and condiments,tbsp,33,17 oz bottle,7.99,,119,0,,1
+veg_oil,Vegetable oil,Oils and condiments,tbsp,96,48 oz bottle,4.49,,124,0,,1
+sesame_oil,Sesame oil,Oils and condiments,tbsp,10,5 oz bottle,3.99,,120,0,sesame,1
+soy_sauce,Soy sauce,Oils and condiments,tbsp,30,15 oz bottle,2.49,,9,1.3,soy;gluten,1
+vinegar,Vinegar,Oils and condiments,tbsp,32,16 oz bottle,2.49,,3,0,,1
+mustard,Dijon mustard,Oils and condiments,tbsp,15,8 oz jar,2.29,,15,0.6,mustard,1
+mayo,Mayonnaise,Oils and condiments,tbsp,30,15 oz jar,3.99,,94,0.1,egg,1
+salt,Salt,Spices,tsp,123,26 oz box,0.99,,0,0,,1
+black_pepper,Black pepper,Spices,tsp,37,3 oz jar,3.99,,6,0.2,,1
+cumin,Ground cumin,Spices,tsp,20,1.5 oz jar,1.99,,8,0.4,,1
+cumin_seed,Cumin seeds,Spices,tsp,20,1.5 oz jar,2.49,,8,0.4,,1
+chili_powder,Chili powder,Spices,tsp,26,2.5 oz jar,1.99,,8,0.4,,1
+turmeric,Turmeric,Spices,tsp,25,2 oz jar,1.99,,9,0.3,,1
+garam_masala,Garam masala,Spices,tsp,22,1.7 oz jar,3.49,,8,0.3,,1
+coriander,Ground coriander,Spices,tsp,24,1.5 oz jar,1.99,,5,0.2,,1
+paprika,Paprika,Spices,tsp,30,2.5 oz jar,1.99,,6,0.3,,1
+oregano,Dried oregano,Spices,tsp,21,0.75 oz jar,1.49,,3,0.1,,1
+cinnamon,Cinnamon,Spices,tsp,26,2.4 oz jar,1.79,,6,0.1,,1
+chili_flakes,Red pepper flakes,Spices,tsp,24,1.5 oz jar,1.49,,6,0.2,,1
+breadcrumbs,Breadcrumbs,Baking,cup,3.9,15 oz tub,2.29,,430,14,gluten,0
+chicken_whole,Whole chicken,Meat and seafood,lb,4,4 lb chicken,,2.014*4,660,57,meat,0
+pork_shoulder,Pork shoulder,Meat and seafood,lb,1,1 lb,,3.673*1,840,78,meat;pork,0
+ground_pork,Ground pork,Meat and seafood,lb,1,1 lb,4.49,,1190,77,meat;pork,0
+ground_turkey,Ground turkey,Meat and seafood,lb,1,1 lb,5.49,,670,85,meat,0
+ground_lamb,Ground lamb,Meat and seafood,lb,1,1 lb,9.99,,1280,75,meat,0
+beef_steak,Sirloin or flank steak,Meat and seafood,lb,1,1 lb,,13.934*1,800,95,meat;beef,0
+chuck_roast,Chuck roast,Meat and seafood,lb,1,1 lb,,9.514*1,960,85,meat;beef,0
+smoked_sausage,Smoked sausage,Meat and seafood,oz,14,14 oz pack,4.99,,88,3.7,meat;pork,0
+ham,Boneless ham,Meat and seafood,lb,1,1 lb,,5.124*1,650,85,meat;pork,0
+white_fish,White fish fillet (cod or tilapia),Meat and seafood,lb,1,1 lb,8.49,,400,85,fish,0
+chicken_broth,Chicken broth,Canned and dry goods,cup,4,32 oz carton,2.29,,12,1.2,meat,0
+beef_broth,Beef broth,Canned and dry goods,cup,4,32 oz carton,2.49,,15,2,meat;beef,0
+celery,Celery,Produce,stalk,9,1 bunch,1.99,,6,0.3,celery,0
+shallot,Shallot,Produce,each,4,4 oz bag,2.29,,20,0.7,,0
+eggplant,Eggplant,Produce,each,1,1 eggplant,1.99,,115,4.5,,0
+dill,Fresh dill,Produce,tbsp chopped,12,0.75 oz pack,2.29,,1,0.1,,0
+mint,Fresh mint,Produce,tbsp chopped,12,0.75 oz pack,2.29,,1,0.1,,0
+bean_sprouts,Bean sprouts,Produce,cup,3.3,12 oz bag,1.99,,31,3.2,,0
+orange,Orange,Produce,each,8,3 lb bag,4.49,,65,1.3,,0
+sour_cream,Sour cream,Dairy and eggs,cup,2,16 oz tub,2.29,,445,5,dairy,0
+yogurt,Plain yogurt,Dairy and eggs,cup,3.7,32 oz tub,3.29,,150,8.5,dairy,0
+buttermilk,Buttermilk,Dairy and eggs,cup,4,1 quart,2.79,,98,8,dairy,0
+cream_cheese,Cream cheese,Dairy and eggs,oz,8,8 oz block,2.49,,99,1.7,dairy,0
+swiss_cheese,Swiss cheese,Dairy and eggs,cup shredded,2,8 oz block,3.99,,425,30,dairy,0
+evaporated_milk,Evaporated milk,Baking,cup,1.5,12 oz can,1.69,,338,17,dairy,0
+egg_noodles,Egg noodles,Grains and bread,oz,12,12 oz bag,2.29,,109,4,gluten;egg,0
+cornmeal,Cornmeal,Baking,cup,15,5 lb bag,3.99,,440,10,,0
+pita,Pita bread,Grains and bread,each,6,6-pack,2.99,,165,5.5,gluten,0
+tomato_sauce,Tomato sauce,Canned and dry goods,cup,1.7,15 oz can,1.09,,59,3,,0
+green_chiles,Canned green chiles,Canned and dry goods,oz,4,4 oz can,1.19,,6,0.2,,0
+olives,Olives,Canned and dry goods,cup,1.3,6 oz can,1.99,,155,1.1,,0
+capers,Capers,Canned and dry goods,tbsp,11,3.5 oz jar,2.49,,2,0.2,,0
+white_beans,White beans,Canned and dry goods,can,1,15 oz can,0.99,,380,25,,0
+sauerkraut,Sauerkraut,Canned and dry goods,cup,3,16 oz jar,2.49,,27,1.3,,0
+raisins,Raisins,Canned and dry goods,cup,2.3,12 oz box,2.99,,435,4.5,,0
+peanuts,Peanuts,Canned and dry goods,cup,3.1,16 oz jar,2.99,,830,37,peanut,0
+walnuts,Walnuts,Canned and dry goods,cup,1.9,8 oz bag,3.99,,765,18,tree_nut,0
+almonds,Almonds,Canned and dry goods,cup,2.4,8 oz bag,4.49,,550,20,tree_nut,0
+orange_juice,Orange juice,Produce,cup,6.5,52 oz bottle,3.99,,112,1.7,,0
+white_wine,White wine,Oils and condiments,cup,4.2,1 liter,,13.993*1,195,0.2,alcohol,0
+red_wine,Red wine,Oils and condiments,cup,4.2,1 liter,,13.993*1,200,0.2,alcohol,0
+sesame_seeds,Sesame seeds,Spices,tbsp,12,3.75 oz jar,2.99,,52,1.6,sesame,1
+fish_sauce,Fish sauce,Oils and condiments,tbsp,13,6.7 oz bottle,2.99,,6,0.9,fish,1
+oyster_sauce,Oyster sauce,Oils and condiments,tbsp,14,9 oz bottle,2.99,,9,0.2,shellfish;gluten;soy,1
+hoisin,Hoisin sauce,Oils and condiments,tbsp,14,9 oz bottle,2.99,,35,0.5,soy;gluten;sesame,1
+worcestershire,Worcestershire sauce,Oils and condiments,tbsp,20,10 oz bottle,1.99,,13,0,fish,1
+hot_sauce,Hot sauce,Oils and condiments,tsp,71,12 oz bottle,1.99,,1,0,,1
+ketchup,Ketchup,Oils and condiments,tbsp,33,20 oz bottle,1.99,,17,0.2,,1
+rice_vinegar,Rice vinegar,Oils and condiments,tbsp,24,12 oz bottle,2.79,,3,0,,1
+mirin,Mirin,Oils and condiments,tbsp,24,12 oz bottle,3.99,,35,0,alcohol,1
+gochujang,Gochujang,Oils and condiments,tbsp,25,17.6 oz tub,5.99,,40,0.8,soy;gluten,1
+curry_paste,Thai curry paste,Oils and condiments,tbsp,7,4 oz jar,3.49,,20,0.5,shellfish,1
+brown_sugar,Brown sugar,Baking,tbsp,66,2 lb bag,2.19,,52,0,,1
+baking_soda,Baking soda,Baking,tsp,96,1 lb box,0.99,,0,0,,1
+yeast,Active dry yeast,Baking,tsp,6.75,3 packets,1.99,,13,1.6,,1
+shortening,Vegetable shortening,Baking,tbsp,37,16 oz tub,3.99,,113,0,,1
+cayenne,Cayenne pepper,Spices,tsp,24,1.75 oz jar,1.99,,6,0.2,,1
+garlic_powder,Garlic powder,Spices,tsp,30,3.4 oz jar,1.49,,10,0.5,,1
+onion_powder,Onion powder,Spices,tsp,30,2.6 oz jar,1.49,,8,0.3,,1
+nutmeg,Ground nutmeg,Spices,tsp,20,1.6 oz jar,3.49,,12,0.1,,1
+allspice,Ground allspice,Spices,tsp,20,1.5 oz jar,3.49,,5,0.1,,1
+cardamom,Ground cardamom,Spices,tsp,20,1.4 oz jar,7.99,,6,0.2,,1
+cloves,Cloves,Spices,tsp,18,1.4 oz jar,4.49,,6,0.1,,1
+ground_ginger,Ground ginger,Spices,tsp,22,1.4 oz jar,2.99,,6,0.2,,1
+curry_powder,Curry powder,Spices,tsp,25,1.75 oz jar,2.99,,7,0.3,,1
+bay_leaf,Bay leaves,Spices,leaf,30,0.12 oz jar,2.49,,1,0,,1
+thyme,Dried thyme,Spices,tsp,25,0.9 oz jar,2.49,,3,0.1,,1
+basil_dried,Dried basil,Spices,tsp,25,0.65 oz jar,1.49,,2,0.2,,1
+rosemary,Dried rosemary,Spices,tsp,25,1 oz jar,2.49,,4,0.1,,1
+white_pepper,Ground white pepper,Spices,tsp,20,1.7 oz jar,3.99,,7,0.2,,1
+parsley_dried,Dried parsley,Spices,tsp,40,0.3 oz jar,1.49,,1,0.1,,1
+marjoram,Dried marjoram,Spices,tsp,20,0.4 oz jar,2.49,,2,0.1,,1
+sage,Dried sage,Spices,tsp,20,0.6 oz jar,2.49,,2,0.1,,1
+five_spice,Chinese five-spice powder,Spices,tsp,20,1.8 oz jar,3.49,,7,0.2,,1
+cajun_seasoning,Cajun seasoning,Spices,tsp,60,8 oz jar,2.99,,5,0.2,,1
+italian_seasoning,Italian seasoning,Spices,tsp,25,0.85 oz jar,1.49,,3,0.1,,1
+caraway,Caraway seeds,Spices,tsp,20,1.5 oz jar,3.49,,7,0.4,,1
+saffron,Saffron,Spices,tsp,1.4,0.03 oz jar,7.99,,2,0.1,,1
+coconut_oil,Coconut oil,Oils and condiments,tbsp,30,14 oz jar,5.99,,121,0,,1
+sherry,Dry sherry or cooking rice wine,Oils and condiments,tbsp,25,12.7 oz bottle,3.99,,20,0,alcohol,1
+chili_paste,Chili paste (sambal oelek),Oils and condiments,tbsp,15,8 oz jar,3.49,,5,0.1,,1
+italian_sausage,Italian sausage,Meat and seafood,lb,1,1 lb,4.99,,1400,65,meat;pork,0
+chorizo,Chorizo,Meat and seafood,oz,9,9 oz pack,3.99,,125,6,meat;pork,0
+lemongrass,Lemongrass,Produce,stalk,3,3 stalks,2.49,,15,0.3,,0
+leek,Leek,Produce,each,3,1 bunch,3.49,,54,1.3,,0
+turnip,Turnip,Produce,each,3.5,1 lb,1.49,,34,1.1,,0
+fresh_thyme,Fresh thyme,Produce,tsp leaves,16,0.5 oz pack,2.29,,1,0.1,,0
+bouillon,Chicken bouillon,Canned and dry goods,cube,8,8 cubes,1.79,,8,0.5,meat,1
+margarine,Margarine,Dairy and eggs,tbsp,32,1 lb,2.49,,100,0,dairy;soy,0
+butternut_squash,Butternut squash,Produce,cup cubed,6,1 squash (about 2.5 lb),3.99,,63,1.4,,0

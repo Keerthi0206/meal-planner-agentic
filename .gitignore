@@ -1,0 +1,10 @@
+.venv/
+.env
+planner.db
+__pycache__/
+planner-before-accounts.db
+
+.env.txt
+env.txt
+planner*.db
+.DS_Store

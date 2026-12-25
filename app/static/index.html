@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meal planner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23341a3b'/><circle cx='16' cy='16' r='8' fill='%23f3b61f'/></svg>">
+<link rel="stylesheet" href="/static/style.css?v=10">
+</head>
+<body class="out">
+<section id="login" hidden>
+  <div class="welcome">
+    <div class="trio" id="login-plates"></div>
+    <h1>Meal planner</h1>
+    <p>Choose your meals for the week, and the grocery list writes itself.</p>
+  </div>
+  <form id="login-form">
+    <h2 id="login-title">Log in</h2>
+    <label>Email <input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+    <label>Password <input name="password" type="password" required maxlength="128" aria-describedby="login-hint"></label>
+    <p class="hint" id="login-hint"></p>
+    <p class="problem" id="login-problem" role="alert"></p>
+    <button class="main" id="login-go">Log in</button>
+    <p>
+      <span id="login-ask"></span>
+      <button type="button" class="link" id="login-switch"></button>
+    </p>
+  </form>
+</section>
+
+<header class="top">
+  <h1>Meal planner</h1>
+  <nav aria-label="Pages">
+    <a href="#week">My week</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#groceries">Groceries</a>
+    <a href="#ideas">Get ideas</a>
+  </nav>
+  <div class="account"><span id="who"></span><button id="logout">Log out</button></div>
+</header>
+
+<section class="weekbar" aria-label="Week">
+  <div class="weekpick">
+    <button class="icon" id="prev-week" aria-label="Previous week">‹</button>
+    <strong id="week-label"></strong>
+    <button class="icon" id="next-week" aria-label="Next week">›</button>
+  </div>
+  <label>People eating <input id="people" type="number" min="1" max="20" inputmode="numeric"></label>
+  <label>Week's budget <span class="money">$<input id="budget" type="number" min="1" step="1" inputmode="decimal" placeholder="none"></span></label>
+  <div class="spend"><p id="spend" role="status"></p><div id="meter" hidden><i></i></div></div>
+</section>
+
+<main>
+  <section id="page-week"><div id="board"></div></section>
+
+  <section id="page-recipes" hidden>
+    <form class="filters" id="recipe-filters">
+      <input type="search" name="text" placeholder="Search by name or ingredient" aria-label="Search recipes">
+      <select name="meal" aria-label="Meal"><option value="">Any meal</option><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select>
+      <select name="cuisine" aria-label="Cuisine"></select>
+      <select name="diet" aria-label="Diet"></select>
+      <select name="minutes" aria-label="Time"><option value="">Any time</option><option value="20">20 min or less</option><option value="30">30 min or less</option><option value="45">45 min or less</option></select>
+    </form>
+    <div id="recipe-list"></div>
+  </section>
+
+  <section id="page-groceries" hidden></section>
+
+  <section id="page-ideas" hidden>
+    <div class="ideas">
+      <div>
+        <form id="idea-form">
+          <h2>Fill my week</h2>
+          <p class="hint">Uses the people and budget set above. Meals you already planned stay put. The cost covers everything to buy, and drops when you tick what you have at home on the Groceries page.</p>
+          <fieldset><legend>Meals</legend><div class="checks" id="idea-meals"></div></fieldset>
+          <fieldset><legend>Days</legend><div class="checks" id="idea-days"></div></fieldset>
+          <fieldset><legend>Must be</legend><div class="checks" id="idea-diets"></div></fieldset>
+          <div class="pair">
+            <label>Cuisine <select name="cuisine"></select></label>
+            <label>Cooking time <select name="minutes"><option value="">Any</option><option value="20">Up to 20 min</option><option value="30">Up to 30 min</option><option value="45">Up to 45 min</option></select></label>
+          </div>
+          <label>Leave out <input name="avoid" placeholder="mushrooms, peanuts"></label>
+          <label class="check"><input type="checkbox" name="replace"> Replace meals I already planned</label>
+          <button class="main">Suggest meals</button>
+        </form>
+      </div>
+      <section id="proposal" aria-live="polite"></section>
+    </div>
+  </section>
+</main>
+
+<button id="chat-open" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/></svg> Ask the helper</button>
+<section id="chat" hidden aria-label="Kitchen helper">
+  <header>
+    <h2>Kitchen helper</h2>
+    <button class="link" id="chat-new">New chat</button>
+    <button class="icon" id="chat-close" aria-label="Close chat">×</button>
+  </header>
+  <div id="chat-log" role="log" aria-live="polite"></div>
+  <div id="chat-replies" aria-label="Quick replies"></div>
+  <form id="chat-form">
+    <textarea name="message" rows="1" maxlength="2000" aria-label="Your message" placeholder="Tell me what you need"></textarea>
+    <button class="main">Send</button>
+  </form>
+</section>
+
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<script src="/static/app.js?v=10" type="module"></script>
+</body>
+</html>
