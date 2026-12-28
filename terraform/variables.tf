@@ -10,3 +10,9 @@ variable "gemini_api_key" {
   default     = ""
   sensitive   = true
 }
+
+variable "ec2_example" {
+  description = "Set to false to leave out the practice EC2 server."
+  type        = bool
+  default     = true
+}

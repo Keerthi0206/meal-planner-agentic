@@ -41,9 +41,10 @@ docker compose run --rm --build -v ./planner.db:/old.db:ro app cp /old.db /data/
 
 ## Add LocalStack, a pretend AWS (optional)
 
-[LocalStack](https://localstack.cloud) runs AWS services on this computer, for practice. The app uses two of them:
+[LocalStack](https://localstack.cloud) runs AWS services on this computer, for practice. The app uses three of them:
 
 - **S3:** a **Copies** button saves your plans as files, and can bring them back.
+- **DynamoDB:** a table named `meal-planner-plans` shows everyone's current plans. Terraform creates it (see below), and the app updates it after every change. The app's own database stays in charge, so changing the table does not change your plans.
 - **Secrets Manager:** if there is a secret named `meal-planner/gemini`, the app uses the AI key in it instead of the one in `.env`.
 
 To turn it on, create a LocalStack account, get a token from [Auth Tokens](https://app.localstack.cloud/workspace/auth-tokens), and add these lines to `.env`:
@@ -59,7 +60,7 @@ LocalStack's free plan forgets its files and secrets when it restarts. Your plan
 
 ## Create the AWS resources with Terraform (optional)
 
-The files in `terraform/` describe the S3 bucket and the secret, and Terraform creates them in LocalStack. It runs in Docker, so there is nothing to install. The key comes from `GOOGLE_API_KEY` in `.env`.
+The files in `terraform/` describe the S3 bucket, the DynamoDB table and the secret, and Terraform creates them in LocalStack. `ec2.tf` adds a practice EC2 server that the app does not use. To leave it out, set `ec2_example` to `false` in `variables.tf`. It runs in Docker, so there is nothing to install. The key comes from `GOOGLE_API_KEY` in `.env`.
 
 | To | Run |
 |---|---|
@@ -76,6 +77,8 @@ docker compose restart localstack
 rm -f terraform/terraform.tfstate
 docker compose run --rm terraform apply
 ```
+
+Then reload the app, which fills the DynamoDB table again.
 
 ## Turn on the chat helper (optional)
 
@@ -116,7 +119,7 @@ Add them to `data/recipes.json` and restart. The 108 recipes in `data/recipes_im
 
 | File | What it does |
 |---|---|
-| `app/cloud.py` | Copies in S3 and the key in Secrets Manager, through LocalStack |
+| `app/cloud.py` | S3, DynamoDB and Secrets Manager, through LocalStack |
 | `app/planner.py` | Weeks, groceries, prices and the suggestion search |
 | `app/agent.py` | The Google ADK agent and its tools. Prices and diet checks come from `planner.py`, never from the model |
 | `app/accounts.py` | Sign-up, login and upgrading older databases |

@@ -6,10 +6,12 @@ services:
       - "127.0.0.1:4566:4566"
     environment:
       LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:?Add LOCALSTACK_AUTH_TOKEN=yourtoken to the .env file}
+      APP_INSPECTOR: 1
+      EC2_VM_MANAGER: mock
     volumes:
       - localstack:/var/lib/localstack # downloads only. The free plan forgets buckets and secrets on a restart
 
-  # Creates the bucket and the secret: docker compose run --rm terraform apply
+  # Creates the AWS resources: docker compose run --rm terraform apply
   terraform:
     image: hashicorp/terraform:1.17
     profiles: [tools] # runs only when asked

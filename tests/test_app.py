@@ -365,9 +365,43 @@ class CloudTest(AppTest):
             secrets.delete_secret(SecretId=cloud.SECRET, ForceDeleteWithoutRecovery=True)
             self.assertIsNone(config.load()[0])
 
+    def test_the_table_follows_the_plans(self):
+        import boto3
+        self.con.commit()
+        cloud.update_table(self.user)  # no table yet, so nothing happens
+        table = boto3.resource("dynamodb").create_table(
+            TableName=cloud.TABLE, BillingMode="PAY_PER_REQUEST",
+            KeySchema=[{"AttributeName": "user", "KeyType": "HASH"}, {"AttributeName": "slot", "KeyType": "RANGE"}],
+            AttributeDefinitions=[{"AttributeName": n, "AttributeType": "S"} for n in ("user", "slot")])
+
+        def slots():
+            cloud._worker.submit(lambda: None).result()  # wait for the background work
+            return {i["slot"]: i for i in table.scan()["Items"]}
+
+        from fastapi.testclient import TestClient
+        from app.main import app
+        with TestClient(app, base_url="http://localhost") as http:
+            http.post("/api/login", json={"email": "me@example.com", "password": "correct horse"})
+            url = f"/api/weeks/{WEEK}"
+            http.put(f"{url}/meals/0/dinner", json={"recipe_id": "beef-chili", "servings": 3})
+            http.put(f"{url}/meals/1/lunch", json={"recipe_id": "chana-masala", "servings": 2})
+            http.put(f"{url}/budget", json={"budget": 60.5})
+            found = slots()
+            self.assertEqual(sorted(found), [f"{WEEK}#1-Monday#3-dinner", f"{WEEK}#2-Tuesday#2-lunch", f"{WEEK}#total"])
+            self.assertEqual((found[f"{WEEK}#1-Monday#3-dinner"]["recipe"], found[f"{WEEK}#1-Monday#3-dinner"]["servings"]),
+                             ("Beef and bean chili", 3))
+            self.assertEqual(float(found[f"{WEEK}#total"]["groceries"]), http.get(url).json()["grocery_total"])
+            http.delete(f"{url}/meals/0/dinner")
+            self.assertEqual(len(slots()), 2)
+            for item in slots().values():
+                table.delete_item(Key={"user": item["user"], "slot": item["slot"]})
+            http.get("/api/me")  # opening the app fills an emptied table again
+            self.assertEqual(len(slots()), 2)
+
     def test_the_app_works_when_localstack_is_stopped(self):
         with mock.patch.dict("os.environ", {"AWS_ENDPOINT_URL": "http://127.0.0.1:9"}):
             self.assertEqual(cloud.secret_key(), "")
+            cloud.update_table(self.user)
             with self.assertRaisesRegex(planner.PlannerError, "not answering"):
                 cloud.save_copy(self.con, self.user)
 

@@ -41,6 +41,24 @@ app = FastAPI(title="Meal planner", lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
 
 
+class UpdateTable:
+    """After a page load or a change has been answered, brings the DynamoDB table up to date."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            user = scope.get("state", {}).get("user")
+            if user and cloud.is_on() and (scope["method"] != "GET" or scope["path"] == "/api/me"):
+                cloud.update_table_soon(user)
+
+
+app.add_middleware(UpdateTable)
+
+
 @app.exception_handler(planner.PlannerError)
 async def planner_error(request: Request, error: planner.PlannerError):
     return JSONResponse({"detail": str(error)}, 400)
@@ -58,10 +76,11 @@ async def database():
 DB = Annotated[planner.sqlite3.Connection, Depends(database, scope="function")]
 
 
-def current_user(con: DB, session: Annotated[Optional[str], Cookie(alias=COOKIE)] = None):
+def current_user(request: Request, con: DB, session: Annotated[Optional[str], Cookie(alias=COOKIE)] = None):
     user = accounts.find_user(con, session)
     if user is None:
         raise HTTPException(401, "Please log in.")
+    request.state.user = user
     return user
 
 
