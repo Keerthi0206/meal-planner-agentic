@@ -17,7 +17,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 import build_db
 
-from . import accounts, config, planner
+from . import accounts, cloud, config, planner
 
 ROOT = Path(__file__).parent.parent
 STATIC = Path(__file__).parent / "static"
@@ -145,7 +145,7 @@ class UndoIn(BaseModel):
 @app.get("/api/status")
 def status():
     model, why_off = config.load()
-    return {"chat_ready": model is not None, "why_off": why_off}
+    return {"chat_ready": model is not None, "why_off": why_off, "copies": cloud.is_on()}
 
 
 def _log_in(con, response, user):
@@ -242,6 +242,23 @@ def apply(con: DB, user: User, week: str, body: ProposalIn):
     return planner.get_week(con, user, week)
 
 
+@app.get("/api/copies")
+def copies(user: User):
+    return cloud.list_copies(user)
+
+
+@app.post("/api/copies")
+def save_copy(con: DB, user: User):
+    cloud.save_copy(con, user)
+    return cloud.list_copies(user)
+
+
+@app.post("/api/copies/{name}/restore")
+def restore_copy(con: DB, user: User, name: str):
+    cloud.restore_copy(con, user, name)
+    return cloud.list_copies(user)
+
+
 @app.post("/api/undo")
 def undo(con: DB, user: User, body: UndoIn):
     for change in body.changes:
@@ -252,7 +269,7 @@ def undo(con: DB, user: User, body: UndoIn):
 @app.post("/api/weeks/{week}/chat")
 async def chat(request: Request, user: User, week: str, body: ChatIn):
     planner.check_week(week)
-    model, why_off = config.load()
+    model, why_off = await asyncio.to_thread(config.load)
     if not model:
         return JSONResponse({"detail": why_off}, 503)
     helpers = request.app.state.helpers

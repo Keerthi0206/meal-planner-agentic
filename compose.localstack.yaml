@@ -1,0 +1,34 @@
+# Adds LocalStack, a pretend AWS on this computer. The README says how to turn it on.
+services:
+  localstack:
+    image: localstack/localstack
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:?Add LOCALSTACK_AUTH_TOKEN=yourtoken to the .env file}
+    volumes:
+      - localstack:/var/lib/localstack # downloads only. The free plan forgets buckets and secrets on a restart
+
+  # Creates the bucket and the secret: docker compose run --rm terraform apply
+  terraform:
+    image: hashicorp/terraform:1.17
+    profiles: [tools] # runs only when asked
+    depends_on:
+      localstack:
+        condition: service_healthy
+    working_dir: /terraform
+    environment:
+      TF_VAR_gemini_api_key: ${GOOGLE_API_KEY:-}
+    volumes:
+      - ./terraform:/terraform
+
+  app:
+    environment:
+      AWS_ENDPOINT_URL: http://localstack:4566
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test # LocalStack accepts any login, so these are not real keys
+      AWS_SECRET_ACCESS_KEY: test
+      LOCALSTACK_AUTH_TOKEN: "" # the app does not need it
+
+volumes:
+  localstack:

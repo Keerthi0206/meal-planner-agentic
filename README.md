@@ -39,6 +39,44 @@ docker compose run --rm --build -v ./planner.db:/old.db:ro app cp /old.db /data/
 
 `docker compose down -v` deletes the plans in Docker. Only one of `start.sh` and Docker can run at a time.
 
+## Add LocalStack, a pretend AWS (optional)
+
+[LocalStack](https://localstack.cloud) runs AWS services on this computer, for practice. The app uses two of them:
+
+- **S3:** a **Copies** button saves your plans as files, and can bring them back.
+- **Secrets Manager:** if there is a secret named `meal-planner/gemini`, the app uses the AI key in it instead of the one in `.env`.
+
+To turn it on, create a LocalStack account, get a token from [Auth Tokens](https://app.localstack.cloud/workspace/auth-tokens), and add these lines to `.env`:
+
+```
+LOCALSTACK_AUTH_TOKEN=yourtoken
+COMPOSE_FILE=compose.yaml:compose.localstack.yaml
+```
+
+Then run `docker compose up -d --build`. All the Docker commands above stay the same. (On Windows, use `;` instead of `:` in the second line.) To turn it off, remove the second line and run `docker compose up -d --remove-orphans`.
+
+LocalStack's free plan forgets its files and secrets when it restarts. Your plans are safe, because they are kept by the app. If LocalStack is off, the app uses the key in `.env`.
+
+## Create the AWS resources with Terraform (optional)
+
+The files in `terraform/` describe the S3 bucket and the secret, and Terraform creates them in LocalStack. It runs in Docker, so there is nothing to install. The key comes from `GOOGLE_API_KEY` in `.env`.
+
+| To | Run |
+|---|---|
+| Get ready, the first time | `docker compose run --rm terraform init` |
+| See what would change | `docker compose run --rm terraform plan` |
+| Create or update everything | `docker compose run --rm terraform apply` |
+| Send a new key from `.env` | `docker compose run --rm terraform apply '-replace=aws_secretsmanager_secret_version.gemini[0]'` |
+| Delete everything, copies included | `docker compose run --rm terraform destroy` |
+
+**Start again from empty.** LocalStack's free plan forgets everything when it restarts, but Terraform still remembers what it made. Do this after every restart, or when it says something already exists. It deletes the copies in S3:
+
+```
+docker compose restart localstack
+rm -f terraform/terraform.tfstate
+docker compose run --rm terraform apply
+```
+
 ## Turn on the chat helper (optional)
 
 The app works without AI. With it, the **Ask the helper** button on every page opens a chat that does things for you:
@@ -78,6 +116,7 @@ Add them to `data/recipes.json` and restart. The 108 recipes in `data/recipes_im
 
 | File | What it does |
 |---|---|
+| `app/cloud.py` | Copies in S3 and the key in Secrets Manager, through LocalStack |
 | `app/planner.py` | Weeks, groceries, prices and the suggestion search |
 | `app/agent.py` | The Google ADK agent and its tools. Prices and diet checks come from `planner.py`, never from the model |
 | `app/accounts.py` | Sign-up, login and upgrading older databases |

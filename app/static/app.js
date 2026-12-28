@@ -1,4 +1,4 @@
-import { dish, itemPicture, panel } from "./dish.js?v=10";
+import { dish, itemPicture, panel } from "./dish.js?v=11";
 
 const MEALS = ["breakfast", "lunch", "dinner"];
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -44,9 +44,10 @@ async function api(path, method = "GET", body) {
 let toastTimer;
 function toast(text) {
   $("#toast").textContent = text;
-  $("#toast").classList.add("show");
+  $("#toast").hidePopover();
+  $("#toast").showPopover(); // a popover, so it also shows on top of an open dialog
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 3500);
+  toastTimer = setTimeout(() => $("#toast").hidePopover(), 3500);
 }
 // Runs an action and shows any problem to the person.
 const run = (fn) => async (...args) => { try { return await fn(...args); } catch (e) { toast(e.message); } };
@@ -542,6 +543,25 @@ function setUpChat(status, email) {
   if (!status.chat_ready) $("#chat-log").replaceChildren(el("div", { className: "msg helper" }, el("p", {}, `The AI is off. ${status.why_off} After fixing it, reload this page.`)));
 }
 
+/* ---------- Copies in S3 ---------- */
+
+function drawCopies(names) {
+  // 2026-12-25T01-20-00-123456.json is a time in UTC
+  const when = (name) => new Date(name.slice(0, 10) + "T" + name.slice(11, 19).replaceAll("-", ":") + "Z")
+    .toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" });
+  const act = (path, message) => run(async () => {
+    drawCopies(await api(path, "POST"));
+    await refresh();
+    toast(message);
+  });
+  sheet("Copies of my plans", "Saved as files in S3, on LocalStack.", null,
+    el("p", {}, "A copy holds your meals, budgets and grocery ticks for every week. LocalStack's free plan forgets its files when it restarts."),
+    el("button", { className: "main", onclick: act("/copies", "Copy saved.") }, "Save a copy now"),
+    names.length ? el("ul", { className: "copies" }, names.map((name) => el("li", {}, when(name),
+      el("button", { onclick: act(`/copies/${encodeURIComponent(name)}/restore`, "Your plans are back to that copy. What you had before is saved as the newest copy.") }, "Go back to this"))))
+      : el("p", { className: "hint" }, "No copies yet."));
+}
+
 /* ---------- Moving around ---------- */
 
 function showPage() {
@@ -620,6 +640,7 @@ async function openApp(me) {
   drawProposal();
   await loadWeek();
   setUpChat(status, me.email);
+  $("#copies").hidden = !status.copies;
   $("#login").hidden = true;
   document.body.classList.remove("out");
   showPage();
@@ -634,6 +655,7 @@ run(async () => {
     e.target.value = state.people = people;
     await api("/me", "PUT", { people });
   });
+  $("#copies").onclick = run(async () => drawCopies(await api("/copies")));
   $("#logout").onclick = run(async () => { await api("/logout", "POST"); sessionStorage.removeItem(CHAT); location.replace("/"); });
   $("#budget").onchange = run(async (e) => showPlan(await api(`/weeks/${state.week}/budget`, "PUT", { budget: Number(e.target.value) || null })));
   $("#recipe-filters").oninput = drawRecipes;

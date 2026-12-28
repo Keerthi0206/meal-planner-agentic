@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meal planner</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23341a3b'/><circle cx='16' cy='16' r='8' fill='%23f3b61f'/></svg>">
-<link rel="stylesheet" href="/static/style.css?v=10">
+<link rel="stylesheet" href="/static/style.css?v=11">
 </head>
 <body class="out">
 <section id="login" hidden>
@@ -36,7 +36,7 @@
     <a href="#groceries">Groceries</a>
     <a href="#ideas">Get ideas</a>
   </nav>
-  <div class="account"><span id="who"></span><button id="logout">Log out</button></div>
+  <div class="account"><span id="who"></span><button id="copies" hidden>Copies</button><button id="logout">Log out</button></div>
 </header>
 
 <section class="weekbar" aria-label="Week">
@@ -105,7 +105,7 @@
 </section>
 
 <dialog id="dialog"></dialog>
-<div id="toast" role="status"></div>
-<script src="/static/app.js?v=10" type="module"></script>
+<div id="toast" role="status" popover="manual"></div>
+<script src="/static/app.js?v=11" type="module"></script>
 </body>
 </html>

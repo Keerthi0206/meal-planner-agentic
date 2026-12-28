@@ -10,6 +10,8 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
+from . import cloud
+
 ROOT = Path(__file__).parent.parent
 FILES = [".env", ".env.txt", "env.txt", "env", ".env.example", ".env.example.txt"]  # the first one with a setting wins
 
@@ -24,7 +26,21 @@ def _read(path):
 
 def load():
     """Return (model name or None, why there is none). Also hands the key to the Google library."""
-    key, model = os.getenv("GOOGLE_API_KEY", "").strip(), os.getenv("AGENT_MODEL", "").strip()
+    model, why_off = _from_files()
+    if cloud.is_on() and not (model or "").startswith("ollama_chat/"):
+        key = cloud.secret_key()  # a key in Secrets Manager wins over the one in .env
+        if key:
+            os.environ["GOOGLE_API_KEY"] = key
+            return model or os.getenv("AGENT_MODEL", "").strip() or "gemini-flash-latest", ""
+    return model, why_off
+
+
+# Remembered from the start, because the key in use is written over GOOGLE_API_KEY.
+START_KEY = os.getenv("GOOGLE_API_KEY", "")
+
+
+def _from_files():
+    key, model = (START_KEY if cloud.is_on() else os.getenv("GOOGLE_API_KEY", "")).strip(), os.getenv("AGENT_MODEL", "").strip()
     found = [ROOT / name for name in FILES if (ROOT / name).is_file()]
     for path in found:
         file_key, file_model = _read(path)

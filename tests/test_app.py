@@ -8,7 +8,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import build_db
-from app import accounts, planner
+from app import accounts, cloud, planner
 
 WEEK = "2026-12-28"
 
@@ -309,6 +309,67 @@ class ServerTest(AppTest):
             ann.post("/api/logout")
             self.assertEqual(ann.get(url).status_code, 401)
             self.assertEqual(ann.get(url, headers={"cookie": f"meal_planner_login={token}"}).status_code, 401)
+
+
+class CloudTest(AppTest):
+    """Uses moto, which imitates AWS. Skipped when it is not installed: pip install "moto[server]"."""
+
+    def setUp(self):
+        super().setUp()
+        try:
+            from moto.server import ThreadedMotoServer
+        except ImportError:
+            self.skipTest("moto is not installed")
+        self.server = ThreadedMotoServer(port=0, verbose=False)
+        self.server.start()
+        self.addCleanup(self.server.stop)
+        host, port = self.server.get_host_and_port()
+        env = mock.patch.dict("os.environ", {"AWS_ENDPOINT_URL": f"http://127.0.0.1:{port}", "AWS_DEFAULT_REGION": "us-east-1",
+                                             "AWS_ACCESS_KEY_ID": "test", "AWS_SECRET_ACCESS_KEY": "test", "GOOGLE_API_KEY": ""})
+        env.start()
+        self.addCleanup(env.stop)
+        cloud._client("s3").meta  # fails here if the address is wrong
+        import urllib.request
+        urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{port}/moto-api/reset", method="POST"))
+
+    def test_a_copy_can_be_brought_back(self):
+        self.assertEqual(cloud.list_copies(self.user), [])
+        planner.set_meal(self.con, self.user, WEEK, 0, "dinner", "beef-chili", 3)
+        planner.set_at_home(self.con, self.user, WEEK, ["salt"], True)
+        planner.set_budget(self.con, self.user, WEEK, 80)
+        before = planner.snapshot(self.con, self.user, WEEK)
+        name = cloud.save_copy(self.con, self.user)
+        planner.remove_meal(self.con, self.user, WEEK, 0, "dinner")
+        planner.set_meal(self.con, self.user, "2027-01-04", 1, "lunch", "chana-masala", 2)
+        cloud.restore_copy(self.con, self.user, name)
+        self.assertEqual(planner.snapshot(self.con, self.user, WEEK), before)
+        self.assertEqual(planner.get_week(self.con, self.user, "2027-01-04")["meals"], [])
+        self.assertEqual(len(cloud.list_copies(self.user)), 2)
+        self.con.commit()
+        other = accounts.create_user(self.con, "other@example.com", "password1")
+        self.assertEqual(cloud.list_copies(other), [])
+        for wrong in (name, f"../user-{self.user}/{name}"):
+            with self.assertRaisesRegex(planner.PlannerError, "copy is gone"):
+                cloud.restore_copy(self.con, other, wrong)
+
+    def test_the_key_can_come_from_secrets_manager(self):
+        from app import config
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(config, "ROOT", Path(folder)):
+            self.assertIsNone(config.load()[0])
+            secrets = cloud._client("secretsmanager")
+            secrets.create_secret(Name=cloud.SECRET, SecretString="abc")
+            self.assertEqual((config.load()[0], config.os.environ["GOOGLE_API_KEY"]), ("gemini-flash-latest", "abc"))
+            secrets.put_secret_value(SecretId=cloud.SECRET, SecretString='{"GOOGLE_API_KEY": "def"}')
+            config.load()
+            self.assertEqual(config.os.environ["GOOGLE_API_KEY"], "def")
+            secrets.delete_secret(SecretId=cloud.SECRET, ForceDeleteWithoutRecovery=True)
+            self.assertIsNone(config.load()[0])
+
+    def test_the_app_works_when_localstack_is_stopped(self):
+        with mock.patch.dict("os.environ", {"AWS_ENDPOINT_URL": "http://127.0.0.1:9"}):
+            self.assertEqual(cloud.secret_key(), "")
+            with self.assertRaisesRegex(planner.PlannerError, "not answering"):
+                cloud.save_copy(self.con, self.user)
 
 
 class SettingsTest(unittest.TestCase):

@@ -1,0 +1,6 @@
+# Terraform's own notes about what it made. They stay on this computer.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash*.log
